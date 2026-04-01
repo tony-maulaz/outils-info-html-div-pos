@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <!-- background -->
+  <rect width="300" height="200" fill="#eceff1"/>
+  <!-- frame left column -->
+  <rect x="70" y="15" width="22" height="165" fill="#455a64" rx="3"/>
+  <!-- frame right column -->
+  <rect x="208" y="15" width="22" height="165" fill="#455a64" rx="3"/>
+  <!-- frame top beam -->
+  <rect x="62" y="12" width="176" height="24" fill="#37474f" rx="4"/>
+  <!-- frame bottom plate -->
+  <rect x="62" y="162" width="176" height="20" fill="#37474f" rx="4"/>
+  <!-- hydraulic cylinder body -->
+  <rect x="118" y="36" width="64" height="80" fill="#78909c" rx="6"/>
+  <!-- cylinder highlight -->
+  <rect x="122" y="36" width="12" height="80" fill="#90a4ae" rx="3" opacity="0.6"/>
+  <!-- cylinder cap top -->
+  <rect x="114" y="28" width="72" height="14" fill="#546e7a" rx="4"/>
+  <!-- hydraulic line left (red = pressure) -->
+  <path d="M118 56 Q90 56 90 45 Q90 34 110 34" stroke="#e53935" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- hydraulic line right (blue = return) -->
+  <path d="M182 76 Q210 76 210 65 Q210 54 190 54" stroke="#1e88e5" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- pressure gauge -->
+  <circle cx="90" cy="44" r="12" fill="#fff" stroke="#37474f" stroke-width="2"/>
+  <line x1="90" y1="44" x2="98" y2="38" stroke="#e53935" stroke-width="2"/>
+  <circle cx="90" cy="44" r="2" fill="#37474f"/>
+  <!-- piston rod -->
+  <rect x="132" y="116" width="36" height="48" fill="#b0bec5" rx="3"/>
+  <!-- piston head -->
+  <rect x="126" y="113" width="48" height="12" fill="#78909c" rx="3"/>
+  <!-- press platen (moving plate) -->
+  <rect x="94" y="155" width="112" height="10" fill="#546e7a" rx="3"/>
+  <!-- workpiece on bed plate -->
+  <rect x="102" y="172" width="96" height="10" fill="#ff8f00" rx="2"/>
+  <!-- arrows indicating force -->
+  <text x="150" y="150" text-anchor="middle" fill="#e53935" font-size="18" font-weight="bold">↓</text>
+  <!-- label -->
+  <text x="150" y="196" text-anchor="middle" fill="#78909c" font-size="11" font-family="Arial, sans-serif">Presse hydraulique PH-12</text>
+</svg>

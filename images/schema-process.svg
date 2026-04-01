@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380">
+  <!-- background -->
+  <rect width="960" height="380" fill="#eaf3ea"/>
+  <!-- subtle grid -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#c8ddc8" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="380" fill="url(#grid)"/>
+
+  <!-- ===== PIPES ===== -->
+  <!-- Main horizontal pipe -->
+  <rect x="60" y="183" width="840" height="14" fill="#546e7a" rx="2"/>
+  <!-- Pipe highlight (top) -->
+  <rect x="60" y="183" width="840" height="4" fill="#78909c" rx="2" opacity="0.5"/>
+
+  <!-- Vertical pipe going UP at x=130 (from main pipe to top tank) -->
+  <rect x="123" y="55" width="14" height="135" fill="#546e7a" rx="2"/>
+  <rect x="123" y="55" width="4" height="135" fill="#78909c" rx="2" opacity="0.5"/>
+
+  <!-- Vertical pipe going DOWN at x=730 (from main pipe to bottom) -->
+  <rect x="723" y="190" width="14" height="130" fill="#546e7a" rx="2"/>
+  <rect x="723" y="190" width="4" height="130" fill="#78909c" rx="2" opacity="0.5"/>
+
+  <!-- Secondary horizontal pipe at bottom -->
+  <rect x="730" y="310" width="180" height="12" fill="#546e7a" rx="2"/>
+
+  <!-- ===== CUVE ALIMENTATION (left, top) ===== -->
+  <!-- Tank body -->
+  <rect x="85" y="30" width="90" height="130" fill="#90a4ae" stroke="#546e7a" stroke-width="2.5" rx="5"/>
+  <!-- Tank top ellipse -->
+  <ellipse cx="130" cy="30" rx="45" ry="12" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/>
+  <!-- liquid level -->
+  <rect x="86" y="80" width="88" height="79" fill="#4fc3f7" opacity="0.4" rx="0 0 4 4"/>
+  <line x1="86" y1="80" x2="174" y2="80" stroke="#0288d1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- level indicator line on tank -->
+  <rect x="82" y="80" width="4" height="80" fill="#0288d1" opacity="0.6"/>
+  <!-- label -->
+  <text x="130" y="175" text-anchor="middle" fill="#37474f" font-size="12" font-family="Arial" font-weight="bold">Cuve C1</text>
+  <text x="130" y="190" text-anchor="middle" fill="#546e7a" font-size="10" font-family="Arial">Alimentation</text>
+
+  <!-- ===== VANNE V1 (at x=310, on main pipe) ===== -->
+  <!-- Valve body - bowtie symbol -->
+  <polygon points="295,183 335,197 295,210" fill="#f57f17" stroke="#e65100" stroke-width="2"/>
+  <polygon points="335,183 295,197 335,210" fill="#f57f17" stroke="#e65100" stroke-width="2"/>
+  <!-- Valve stem -->
+  <rect x="312" y="165" width="6" height="22" fill="#795548"/>
+  <!-- Valve handwheel -->
+  <ellipse cx="315" cy="162" rx="14" ry="6" fill="none" stroke="#795548" stroke-width="3"/>
+  <line x1="315" y1="162" x2="315" y2="155" stroke="#795548" stroke-width="2"/>
+
+  <!-- ===== ECHANGEUR THERMIQUE HE-1 (center) ===== -->
+  <rect x="430" y="155" width="100" height="70" fill="#80cbc4" stroke="#00796b" stroke-width="2.5" rx="6"/>
+  <!-- internal tubes symbol -->
+  <line x1="440" y1="170" x2="520" y2="170" stroke="#00897b" stroke-width="2"/>
+  <line x1="440" y1="182" x2="520" y2="182" stroke="#00897b" stroke-width="2"/>
+  <line x1="440" y1="194" x2="520" y2="194" stroke="#00897b" stroke-width="2"/>
+  <line x1="440" y1="206" x2="520" y2="206" stroke="#00897b" stroke-width="2"/>
+  <!-- HE label -->
+  <text x="480" y="236" text-anchor="middle" fill="#00695c" font-size="11" font-family="Arial" font-weight="bold">HE-1</text>
+  <text x="480" y="249" text-anchor="middle" fill="#4db6ac" font-size="10" font-family="Arial">Échangeur thermique</text>
+
+  <!-- ===== POMPE P1 (at x=610) ===== -->
+  <circle cx="620" cy="190" r="38" fill="#78909c" stroke="#455a64" stroke-width="3"/>
+  <circle cx="620" cy="190" r="28" fill="#546e7a"/>
+  <!-- pump impeller symbol -->
+  <path d="M620 190 L635 175 A20 20 0 0 1 640 190 Z" fill="#90a4ae"/>
+  <path d="M620 190 L605 205 A20 20 0 0 1 600 190 Z" fill="#90a4ae"/>
+  <circle cx="620" cy="190" r="6" fill="#37474f"/>
+  <!-- label -->
+  <text x="620" y="240" text-anchor="middle" fill="#37474f" font-size="12" font-family="Arial" font-weight="bold">P1</text>
+  <text x="620" y="254" text-anchor="middle" fill="#546e7a" font-size="10" font-family="Arial">Pompe centrifuge</text>
+
+  <!-- ===== CUVE PRODUIT FINI (right, bottom) ===== -->
+  <rect x="840" y="295" width="90" height="65" fill="#a5d6a7" stroke="#388e3c" stroke-width="2.5" rx="5"/>
+  <ellipse cx="885" cy="295" rx="45" ry="12" fill="#c8e6c9" stroke="#388e3c" stroke-width="2"/>
+  <!-- liquid in tank -->
+  <rect x="841" y="320" width="88" height="39" fill="#4caf50" opacity="0.35" rx="0 0 4 4"/>
+  <text x="885" y="362" text-anchor="middle" fill="#1b5e20" font-size="12" font-family="Arial" font-weight="bold">Cuve C2</text>
+
+  <!-- ===== SENSOR INDICATORS (visual hints where sensors should point) ===== -->
+  <!-- Temperature measurement point on vertical pipe (top, near x=130) -->
+  <circle cx="130" cy="80" r="8" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="3,2"/>
+  <!-- Pressure measurement point on main pipe (right area, near x=790) -->
+  <circle cx="790" cy="190" r="8" fill="none" stroke="#1e88e5" stroke-width="2" stroke-dasharray="3,2"/>
+  <!-- Flow measurement point on downward pipe (near x=730, y=270) -->
+  <!-- Flow meter symbol -->
+  <rect x="712" y="253" width="36" height="36" fill="white" stroke="#2e7d32" stroke-width="2" rx="3"/>
+  <text x="730" y="276" text-anchor="middle" fill="#2e7d32" font-size="11" font-family="Arial" font-weight="bold">FM</text>
+
+  <!-- Pipe end caps -->
+  <rect x="50" y="181" width="14" height="18" fill="#37474f" rx="3"/>
+  <rect x="896" y="181" width="14" height="18" fill="#37474f" rx="3"/>
+
+  <!-- Title of schema -->
+  <text x="480" y="22" text-anchor="middle" fill="#37474f" font-size="14" font-family="Arial" font-weight="bold">Schéma P&amp;ID — Circuit hydraulique industriel</text>
+</svg>
