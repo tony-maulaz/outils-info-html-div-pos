@@ -10,7 +10,7 @@
 
 <body>
 
-    <!-- HEADER FIXE : reste visible lors du défilement de la page -->
+    <!-- HEADER FIXE -->
     <header id="site-header">
         <div id="logo">&#9881; AutoSup Pro</div>
         <nav id="nav-principale">
@@ -33,168 +33,170 @@
             <div id="hero-badge">&#9679; OPÉRATIONNEL</div>
         </section>
 
-        <!-- ===== SECTION MACHINES =====
-             Les 3 cartes sont placées côte à côte (float: left)
-             Chaque .machine-card est en position: relative
-             Chaque .status-badge est en position: absolute dans sa carte -->
-        <section id="section-machines">
-            <h2>État des équipements</h2>
+        <div class="container">
 
-            <div class="clearfix">
+            <!-- ===== SECTION MACHINES =====
+                 #cards-container est en display: flex
+                 Chaque .machine-card est en position: relative
+                 Chaque .status-badge est en position: absolute dans sa carte -->
+            <section id="section-machines">
+                <h2>État des équipements</h2>
 
-                <!-- Carte 1 : Robot de soudure -->
-                <div class="machine-card">
-                    <img src="images/robot.svg" alt="Robot de soudure RS-7">
-                    <div class="status-badge badge-en-marche">En marche</div>
-                    <div class="card-body">
-                        <h3>Robot de soudure RS-7</h3>
-                        <p>Soudure MIG automatisée des cadres de châssis. Précision ±0.1 mm.</p>
-                        <p class="machine-info">Cycle : 45 s &nbsp;|&nbsp; Pièces/h : 80</p>
+                <div id="cards-container">
+
+                    <!-- Carte 1 : Robot de soudure -->
+                    <div class="machine-card">
+                        <img src="images/robot.svg" alt="Robot de soudure RS-7">
+                        <div class="status-badge badge-en-marche">En marche</div>
+                        <div class="card-body">
+                            <h3>Robot de soudure RS-7</h3>
+                            <p>Soudure MIG automatisée des cadres de châssis. Précision ±0.1 mm.</p>
+                            <p class="machine-info">Cycle : 45 s &nbsp;|&nbsp; Pièces/h : 80</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Carte 2 : Convoyeur -->
-                <div class="machine-card">
-                    <img src="images/convoyeur.svg" alt="Convoyeur C-3">
-                    <div class="status-badge badge-maintenance">Maintenance</div>
-                    <div class="card-body">
-                        <h3>Convoyeur C-3</h3>
-                        <p>Transport des pièces entre les postes 3 et 4. Vitesse variable 0.2–1.2 m/s.</p>
-                        <p class="machine-info">Arrêt prévu : 14h00 &nbsp;|&nbsp; Durée : 2 h</p>
+                    <!-- Carte 2 : Convoyeur -->
+                    <div class="machine-card">
+                        <img src="images/convoyeur.svg" alt="Convoyeur C-3">
+                        <div class="status-badge badge-maintenance">Maintenance</div>
+                        <div class="card-body">
+                            <h3>Convoyeur C-3</h3>
+                            <p>Transport des pièces entre les postes 3 et 4. Vitesse variable 0.2–1.2 m/s.</p>
+                            <p class="machine-info">Arrêt prévu : 14h00 &nbsp;|&nbsp; Durée : 2 h</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Carte 3 : Presse hydraulique -->
-                <div class="machine-card">
-                    <img src="images/presse.svg" alt="Presse hydraulique PH-12">
-                    <div class="status-badge badge-arret">Arrêt</div>
-                    <div class="card-body">
-                        <h3>Presse hydraulique PH-12</h3>
-                        <p>Emboutissage de pièces métalliques. Force maximale : 120 tonnes.</p>
-                        <p class="machine-info">Motif : défaut capteur P-04</p>
+                    <!-- Carte 3 : Presse hydraulique -->
+                    <div class="machine-card">
+                        <img src="images/presse.svg" alt="Presse hydraulique PH-12">
+                        <div class="status-badge badge-arret">Arrêt</div>
+                        <div class="card-body">
+                            <h3>Presse hydraulique PH-12</h3>
+                            <p>Emboutissage de pièces métalliques. Force maximale : 120 tonnes.</p>
+                            <p class="machine-info">Motif : défaut capteur P-04</p>
+                        </div>
                     </div>
+
+                </div><!-- fin #cards-container -->
+            </section>
+
+            <!-- ===== SECTION SCHÉMA DE PROCÉDÉ =====
+                 #schema-process est en position: relative
+                 Les capteurs et la vanne sont en position: absolute -->
+            <section id="section-schema">
+                <h2>Schéma de procédé &mdash; Circuit hydraulique</h2>
+
+                <div id="schema-process">
+                    <img src="images/schema-process.svg" alt="Schéma du circuit hydraulique industriel">
+
+                    <div class="capteur" id="capteur-t1">
+                        T1 &mdash; Température
+                        <span class="valeur">95.4 °C</span>
+                    </div>
+
+                    <div class="capteur" id="capteur-p2">
+                        P2 &mdash; Pression
+                        <span class="valeur">4.2 bar</span>
+                    </div>
+
+                    <div class="capteur" id="capteur-debit">
+                        F3 &mdash; Débit
+                        <span class="valeur">12.8 L/min</span>
+                    </div>
+
+                    <div id="vanne-v1">Vanne V1 &mdash; OUVERTE</div>
                 </div>
+            </section>
 
-            </div><!-- fin clearfix -->
-        </section>
+            <!-- ===== SECTION DONNÉES =====
+                 #donnees-layout est en display: flex
+                 #sidebar-alertes a une largeur fixe
+                 #tableau-donnees prend le reste de l'espace -->
+            <section id="section-donnees">
+                <h2>Historique des mesures</h2>
 
-        <!-- ===== SECTION SCHÉMA DE PROCÉDÉ =====
-             #schema-process est en position: relative
-             Les capteurs (.capteur) et la vanne (#vanne-v1)
-             sont en position: absolute à l'intérieur du schéma -->
-        <section id="section-schema">
-            <h2>Schéma de procédé &mdash; Circuit hydraulique</h2>
+                <div id="donnees-layout">
 
-            <div id="schema-process">
-                <img src="images/schema-process.svg" alt="Schéma du circuit hydraulique industriel">
+                    <aside id="sidebar-alertes">
+                        <h3>&#9888; Alertes actives</h3>
+                        <div class="alerte">
+                            Capteur P-04 hors ligne
+                            <span class="heure">Aujourd'hui, 11h43</span>
+                        </div>
+                        <div class="alerte">
+                            Convoyeur C-3 &mdash; maintenance
+                            <span class="heure">Aujourd'hui, 09h15</span>
+                        </div>
+                        <div class="alerte">
+                            Température T1 élevée
+                            <span class="heure">Hier, 16h22</span>
+                        </div>
+                    </aside>
 
-                <!-- Capteur T1 — positionné en haut à gauche du schéma -->
-                <div class="capteur" id="capteur-t1">
-                    T1 &mdash; Température
-                    <span class="valeur">95.4 °C</span>
-                </div>
+                    <div id="tableau-donnees">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Capteur</th>
+                                    <th>Description</th>
+                                    <th>Valeur actuelle</th>
+                                    <th>Min</th>
+                                    <th>Max</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>T1</td>
+                                    <td>Température circuit hydraulique</td>
+                                    <td>95.4 °C</td>
+                                    <td>20 °C</td>
+                                    <td>90 °C</td>
+                                    <td class="valeur-warn">AVERTISSEMENT</td>
+                                </tr>
+                                <tr>
+                                    <td>P2</td>
+                                    <td>Pression huile haute pression</td>
+                                    <td>4.2 bar</td>
+                                    <td>3.5 bar</td>
+                                    <td>6.0 bar</td>
+                                    <td class="valeur-ok">NORMAL</td>
+                                </tr>
+                                <tr>
+                                    <td>F3</td>
+                                    <td>Débit huile retour</td>
+                                    <td>12.8 L/min</td>
+                                    <td>10 L/min</td>
+                                    <td>15 L/min</td>
+                                    <td class="valeur-ok">NORMAL</td>
+                                </tr>
+                                <tr>
+                                    <td>P4</td>
+                                    <td>Pression basse pression</td>
+                                    <td>&mdash;</td>
+                                    <td>1.0 bar</td>
+                                    <td>2.5 bar</td>
+                                    <td class="valeur-err">HORS LIGNE</td>
+                                </tr>
+                                <tr>
+                                    <td>V1</td>
+                                    <td>Position vanne principale</td>
+                                    <td>100 %</td>
+                                    <td>0 %</td>
+                                    <td>100 %</td>
+                                    <td class="valeur-ok">NORMAL</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-                <!-- Capteur P2 — positionné en haut à droite du schéma -->
-                <div class="capteur" id="capteur-p2">
-                    P2 &mdash; Pression
-                    <span class="valeur">4.2 bar</span>
-                </div>
+                </div><!-- fin #donnees-layout -->
+            </section>
 
-                <!-- Capteur F3 — positionné en bas à gauche du schéma -->
-                <div class="capteur" id="capteur-debit">
-                    F3 &mdash; Débit
-                    <span class="valeur">12.8 L/min</span>
-                </div>
-
-                <!-- Vanne V1 — positionnée au centre du schéma -->
-                <div id="vanne-v1">Vanne V1 &mdash; OUVERTE</div>
-            </div>
-        </section>
-
-        <!-- ===== SECTION DONNÉES =====
-             #sidebar-alertes est en float: left
-             #tableau-donnees a un margin-left pour ne pas passer sous la sidebar -->
-        <section id="section-donnees">
-            <h2>Historique des mesures</h2>
-
-            <aside id="sidebar-alertes">
-                <h3>&#9888; Alertes actives</h3>
-                <div class="alerte">
-                    Capteur P-04 hors ligne
-                    <span class="heure">Aujourd'hui, 11h43</span>
-                </div>
-                <div class="alerte">
-                    Convoyeur C-3 &mdash; maintenance
-                    <span class="heure">Aujourd'hui, 09h15</span>
-                </div>
-                <div class="alerte">
-                    Température T1 élevée
-                    <span class="heure">Hier, 16h22</span>
-                </div>
-            </aside>
-
-            <div id="tableau-donnees">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Capteur</th>
-                            <th>Description</th>
-                            <th>Valeur actuelle</th>
-                            <th>Min</th>
-                            <th>Max</th>
-                            <th>Statut</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>T1</td>
-                            <td>Température circuit hydraulique</td>
-                            <td>95.4 °C</td>
-                            <td>20 °C</td>
-                            <td>90 °C</td>
-                            <td class="valeur-warn">AVERTISSEMENT</td>
-                        </tr>
-                        <tr>
-                            <td>P2</td>
-                            <td>Pression huile haute pression</td>
-                            <td>4.2 bar</td>
-                            <td>3.5 bar</td>
-                            <td>6.0 bar</td>
-                            <td class="valeur-ok">NORMAL</td>
-                        </tr>
-                        <tr>
-                            <td>F3</td>
-                            <td>Débit huile retour</td>
-                            <td>12.8 L/min</td>
-                            <td>10 L/min</td>
-                            <td>15 L/min</td>
-                            <td class="valeur-ok">NORMAL</td>
-                        </tr>
-                        <tr>
-                            <td>P4</td>
-                            <td>Pression basse pression</td>
-                            <td>&mdash;</td>
-                            <td>1.0 bar</td>
-                            <td>2.5 bar</td>
-                            <td class="valeur-err">HORS LIGNE</td>
-                        </tr>
-                        <tr>
-                            <td>V1</td>
-                            <td>Position vanne principale</td>
-                            <td>100 %</td>
-                            <td>0 %</td>
-                            <td>100 %</td>
-                            <td class="valeur-ok">NORMAL</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </section>
+        </div><!-- fin .container -->
 
     </div><!-- fin #main-wrapper -->
 
-    <!-- FOOTER : clear: both pour passer sous les floats -->
     <footer id="footer">
         AutoSup Pro v3.2 &mdash; HEIG-VD Ingénierie d'automatisation &mdash; Exercice CSS Positionnement
     </footer>

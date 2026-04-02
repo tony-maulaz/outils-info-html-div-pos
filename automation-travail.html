@@ -3,7 +3,7 @@
 
 <!--
 ╔══════════════════════════════════════════════════════════════════════╗
-║         EXERCICE — POSITIONNEMENT CSS (position, float)              ║
+║         EXERCICE — POSITIONNEMENT CSS (position, flexbox)            ║
 ║         Thème : Supervision d'une ligne de production                ║
 ╠══════════════════════════════════════════════════════════════════════╣
 ║  But : positionner les éléments de la page en complétant            ║
@@ -20,7 +20,8 @@ EXERCICES (à faire dans automation-travail.css) :
 EX.1 — Header fixe
   → Le header doit rester visible en haut de la page
     lors du défilement.
-  → Le logo doit apparaître à gauche, la navigation à droite.
+  → Le logo et la navigation doivent être sur la même ligne,
+    logo à gauche et navigation à droite.
 
 EX.2 — Compenser le header fixe
   → Le contenu de la page ne doit pas être caché
@@ -32,7 +33,7 @@ EX.3 — Badge dans la section héros
 
 EX.4 — Cartes machines côte à côte
   → Les 3 cartes doivent s'afficher sur la même ligne,
-    de gauche à droite.
+    avec un espace entre elles.
 
 EX.5 — Badge de statut (div dans div) ★
   → Chaque badge de statut (vert/orange/rouge) doit
@@ -51,10 +52,6 @@ EX.7 — Capteurs sur le schéma
 EX.8 — Sidebar et tableau côte à côte
   → La liste d'alertes doit se trouver à gauche,
     le tableau de données à sa droite.
-
-EX.9 — Footer
-  → Le footer doit se placer sous tous les éléments
-    flottants qui précèdent.
 -->
 
 <head>
@@ -66,11 +63,10 @@ EX.9 — Footer
 
 <body>
 
-    <!-- EX.1 : ce header doit rester fixé en haut de la page -->
+    <!-- EX.1 : ce header doit rester fixé en haut de la page.
+                Le logo doit être à gauche, la nav à droite. -->
     <header id="site-header">
-        <!-- EX.1 : logo flotte à gauche -->
         <div id="logo">&#9881; AutoSup Pro</div>
-        <!-- EX.1 : nav flotte à droite -->
         <nav id="nav-principale">
             <a href="#">Tableau de bord</a>
             <a href="#">Machines</a>
@@ -94,178 +90,184 @@ EX.9 — Footer
             <div id="hero-badge">&#9679; OPÉRATIONNEL</div>
         </section>
 
-        <!-- ═══════════════════════════════════════
-             EX.4 — Les cartes doivent être côte à côte (float: left)
-             EX.5 — .status-badge (div dans div) en absolu
-                    dans le coin haut-droite de chaque carte
-             ═══════════════════════════════════════ -->
-        <section id="section-machines">
-            <h2>État des équipements</h2>
+        <div class="container">
 
-            <div class="clearfix">
+            <!-- ═══════════════════════════════════════
+                 EX.4 — Les cartes doivent être côte à côte
+                 EX.5 — .status-badge (div dans div) en absolu
+                        dans le coin haut-droite de chaque carte
+                 ═══════════════════════════════════════ -->
+            <section id="section-machines">
+                <h2>État des équipements</h2>
 
-                <!-- Carte 1 : Robot de soudure — statut : EN MARCHE (vert) -->
-                <div class="machine-card">
-                    <img src="images/robot.svg" alt="Robot de soudure RS-7">
-                    <!-- EX.5 : ce badge doit se placer dans le coin haut-droite de la carte -->
-                    <div class="status-badge badge-en-marche">En marche</div>
-                    <div class="card-body">
-                        <h3>Robot de soudure RS-7</h3>
-                        <p>Soudure MIG automatisée des cadres de châssis. Précision ±0.1 mm.</p>
-                        <p class="machine-info">Cycle : 45 s &nbsp;|&nbsp; Pièces/h : 80</p>
+                <!-- EX.4 : ce div doit afficher ses enfants côte à côte -->
+                <div id="cards-container">
+
+                    <!-- Carte 1 : Robot de soudure — statut : EN MARCHE (vert) -->
+                    <div class="machine-card">
+                        <img src="images/robot.svg" alt="Robot de soudure RS-7">
+                        <!-- EX.5 : ce badge doit se placer dans le coin haut-droite de la carte -->
+                        <div class="status-badge badge-en-marche">En marche</div>
+                        <div class="card-body">
+                            <h3>Robot de soudure RS-7</h3>
+                            <p>Soudure MIG automatisée des cadres de châssis. Précision ±0.1 mm.</p>
+                            <p class="machine-info">Cycle : 45 s &nbsp;|&nbsp; Pièces/h : 80</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Carte 2 : Convoyeur — statut : MAINTENANCE (orange) -->
-                <div class="machine-card">
-                    <img src="images/convoyeur.svg" alt="Convoyeur C-3">
-                    <!-- EX.5 : ce badge doit se placer dans le coin haut-droite de la carte -->
-                    <div class="status-badge badge-maintenance">Maintenance</div>
-                    <div class="card-body">
-                        <h3>Convoyeur C-3</h3>
-                        <p>Transport des pièces entre les postes 3 et 4. Vitesse variable 0.2–1.2 m/s.</p>
-                        <p class="machine-info">Arrêt prévu : 14h00 &nbsp;|&nbsp; Durée : 2 h</p>
+                    <!-- Carte 2 : Convoyeur — statut : MAINTENANCE (orange) -->
+                    <div class="machine-card">
+                        <img src="images/convoyeur.svg" alt="Convoyeur C-3">
+                        <!-- EX.5 : ce badge doit se placer dans le coin haut-droite de la carte -->
+                        <div class="status-badge badge-maintenance">Maintenance</div>
+                        <div class="card-body">
+                            <h3>Convoyeur C-3</h3>
+                            <p>Transport des pièces entre les postes 3 et 4. Vitesse variable 0.2–1.2 m/s.</p>
+                            <p class="machine-info">Arrêt prévu : 14h00 &nbsp;|&nbsp; Durée : 2 h</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Carte 3 : Presse hydraulique — statut : ARRÊT (rouge) -->
-                <div class="machine-card">
-                    <img src="images/presse.svg" alt="Presse hydraulique PH-12">
-                    <!-- EX.5 : ce badge doit se placer dans le coin haut-droite de la carte -->
-                    <div class="status-badge badge-arret">Arrêt</div>
-                    <div class="card-body">
-                        <h3>Presse hydraulique PH-12</h3>
-                        <p>Emboutissage de pièces métalliques. Force maximale : 120 tonnes.</p>
-                        <p class="machine-info">Motif : défaut capteur P-04</p>
+                    <!-- Carte 3 : Presse hydraulique — statut : ARRÊT (rouge) -->
+                    <div class="machine-card">
+                        <img src="images/presse.svg" alt="Presse hydraulique PH-12">
+                        <!-- EX.5 : ce badge doit se placer dans le coin haut-droite de la carte -->
+                        <div class="status-badge badge-arret">Arrêt</div>
+                        <div class="card-body">
+                            <h3>Presse hydraulique PH-12</h3>
+                            <p>Emboutissage de pièces métalliques. Force maximale : 120 tonnes.</p>
+                            <p class="machine-info">Motif : défaut capteur P-04</p>
+                        </div>
                     </div>
+
+                </div><!-- fin #cards-container -->
+            </section>
+
+            <!-- ═══════════════════════════════════════
+                 EX.6 — #schema-process → position: relative
+                 EX.7 — Les capteurs et la vanne doivent
+                        être positionnés en absolu sur le schéma
+                 ═══════════════════════════════════════ -->
+            <section id="section-schema">
+                <h2>Schéma de procédé &mdash; Circuit hydraulique</h2>
+
+                <!-- EX.6 : ce div doit être position: relative -->
+                <div id="schema-process">
+                    <img src="images/schema-process.svg" alt="Schéma du circuit hydraulique industriel">
+
+                    <!-- EX.7 : 55px depuis le haut, 80px depuis la gauche -->
+                    <div class="capteur" id="capteur-t1">
+                        T1 &mdash; Température
+                        <span class="valeur">95.4 °C</span>
+                    </div>
+
+                    <!-- EX.7 : 55px depuis le haut, 110px depuis la droite -->
+                    <div class="capteur" id="capteur-p2">
+                        P2 &mdash; Pression
+                        <span class="valeur">4.2 bar</span>
+                    </div>
+
+                    <!-- EX.7 : 75px depuis le bas, 180px depuis la gauche -->
+                    <div class="capteur" id="capteur-debit">
+                        F3 &mdash; Débit
+                        <span class="valeur">12.8 L/min</span>
+                    </div>
+
+                    <!-- EX.7 : 175px depuis le haut, 265px depuis la gauche -->
+                    <div id="vanne-v1">Vanne V1 &mdash; OUVERTE</div>
                 </div>
+            </section>
 
-            </div><!-- fin clearfix -->
-        </section>
+            <!-- ═══════════════════════════════════════
+                 EX.8 — Sidebar + tableau côte à côte
+                 #donnees-layout doit afficher ses enfants
+                 côte à côte, avec un espace entre eux.
+                 ═══════════════════════════════════════ -->
+            <section id="section-donnees">
+                <h2>Historique des mesures</h2>
 
-        <!-- ═══════════════════════════════════════
-             EX.6 — #schema-process → position: relative
-             EX.7 — Les capteurs et la vanne doivent
-                    être positionnés en absolu sur le schéma
-             ═══════════════════════════════════════ -->
-        <section id="section-schema">
-            <h2>Schéma de procédé &mdash; Circuit hydraulique</h2>
+                <!-- EX.8 : ce div doit afficher la sidebar et le tableau côte à côte -->
+                <div id="donnees-layout">
 
-            <!-- EX.6 : ce div doit être position: relative -->
-            <div id="schema-process">
-                <img src="images/schema-process.svg" alt="Schéma du circuit hydraulique industriel">
+                    <aside id="sidebar-alertes">
+                        <h3>&#9888; Alertes actives</h3>
+                        <div class="alerte">
+                            Capteur P-04 hors ligne
+                            <span class="heure">Aujourd'hui, 11h43</span>
+                        </div>
+                        <div class="alerte">
+                            Convoyeur C-3 &mdash; maintenance
+                            <span class="heure">Aujourd'hui, 09h15</span>
+                        </div>
+                        <div class="alerte">
+                            Température T1 élevée
+                            <span class="heure">Hier, 16h22</span>
+                        </div>
+                    </aside>
 
-                <!-- EX.7 : top: 55px; left: 80px; -->
-                <div class="capteur" id="capteur-t1">
-                    T1 &mdash; Température
-                    <span class="valeur">95.4 °C</span>
-                </div>
+                    <div id="tableau-donnees">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Capteur</th>
+                                    <th>Description</th>
+                                    <th>Valeur actuelle</th>
+                                    <th>Min</th>
+                                    <th>Max</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>T1</td>
+                                    <td>Température circuit hydraulique</td>
+                                    <td>95.4 °C</td>
+                                    <td>20 °C</td>
+                                    <td>90 °C</td>
+                                    <td class="valeur-warn">AVERTISSEMENT</td>
+                                </tr>
+                                <tr>
+                                    <td>P2</td>
+                                    <td>Pression huile haute pression</td>
+                                    <td>4.2 bar</td>
+                                    <td>3.5 bar</td>
+                                    <td>6.0 bar</td>
+                                    <td class="valeur-ok">NORMAL</td>
+                                </tr>
+                                <tr>
+                                    <td>F3</td>
+                                    <td>Débit huile retour</td>
+                                    <td>12.8 L/min</td>
+                                    <td>10 L/min</td>
+                                    <td>15 L/min</td>
+                                    <td class="valeur-ok">NORMAL</td>
+                                </tr>
+                                <tr>
+                                    <td>P4</td>
+                                    <td>Pression basse pression</td>
+                                    <td>&mdash;</td>
+                                    <td>1.0 bar</td>
+                                    <td>2.5 bar</td>
+                                    <td class="valeur-err">HORS LIGNE</td>
+                                </tr>
+                                <tr>
+                                    <td>V1</td>
+                                    <td>Position vanne principale</td>
+                                    <td>100 %</td>
+                                    <td>0 %</td>
+                                    <td>100 %</td>
+                                    <td class="valeur-ok">NORMAL</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-                <!-- EX.7 : top: 55px; right: 110px; -->
-                <div class="capteur" id="capteur-p2">
-                    P2 &mdash; Pression
-                    <span class="valeur">4.2 bar</span>
-                </div>
+                </div><!-- fin #donnees-layout -->
+            </section>
 
-                <!-- EX.7 : bottom: 75px; left: 180px; -->
-                <div class="capteur" id="capteur-debit">
-                    F3 &mdash; Débit
-                    <span class="valeur">12.8 L/min</span>
-                </div>
-
-                <!-- EX.7 : top: 175px; left: 265px; -->
-                <div id="vanne-v1">Vanne V1 &mdash; OUVERTE</div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════
-             EX.8 — Sidebar + tableau côte à côte
-             #sidebar-alertes → float: left; width: 220px;
-             #tableau-donnees → margin-left: 250px;
-             ═══════════════════════════════════════ -->
-        <section id="section-donnees">
-            <h2>Historique des mesures</h2>
-
-            <!-- EX.8 : cette sidebar doit flotter à gauche -->
-            <aside id="sidebar-alertes">
-                <h3>&#9888; Alertes actives</h3>
-                <div class="alerte">
-                    Capteur P-04 hors ligne
-                    <span class="heure">Aujourd'hui, 11h43</span>
-                </div>
-                <div class="alerte">
-                    Convoyeur C-3 &mdash; maintenance
-                    <span class="heure">Aujourd'hui, 09h15</span>
-                </div>
-                <div class="alerte">
-                    Température T1 élevée
-                    <span class="heure">Hier, 16h22</span>
-                </div>
-            </aside>
-
-            <!-- EX.8 : ce tableau doit se placer à droite de la sidebar -->
-            <div id="tableau-donnees">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Capteur</th>
-                            <th>Description</th>
-                            <th>Valeur actuelle</th>
-                            <th>Min</th>
-                            <th>Max</th>
-                            <th>Statut</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>T1</td>
-                            <td>Température circuit hydraulique</td>
-                            <td>95.4 °C</td>
-                            <td>20 °C</td>
-                            <td>90 °C</td>
-                            <td class="valeur-warn">AVERTISSEMENT</td>
-                        </tr>
-                        <tr>
-                            <td>P2</td>
-                            <td>Pression huile haute pression</td>
-                            <td>4.2 bar</td>
-                            <td>3.5 bar</td>
-                            <td>6.0 bar</td>
-                            <td class="valeur-ok">NORMAL</td>
-                        </tr>
-                        <tr>
-                            <td>F3</td>
-                            <td>Débit huile retour</td>
-                            <td>12.8 L/min</td>
-                            <td>10 L/min</td>
-                            <td>15 L/min</td>
-                            <td class="valeur-ok">NORMAL</td>
-                        </tr>
-                        <tr>
-                            <td>P4</td>
-                            <td>Pression basse pression</td>
-                            <td>&mdash;</td>
-                            <td>1.0 bar</td>
-                            <td>2.5 bar</td>
-                            <td class="valeur-err">HORS LIGNE</td>
-                        </tr>
-                        <tr>
-                            <td>V1</td>
-                            <td>Position vanne principale</td>
-                            <td>100 %</td>
-                            <td>0 %</td>
-                            <td>100 %</td>
-                            <td class="valeur-ok">NORMAL</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </section>
+        </div><!-- fin .container -->
 
     </div><!-- fin #main-wrapper -->
 
-    <!-- EX.9 : ce footer doit passer sous tous les éléments flottants (clear: both) -->
     <footer id="footer">
         AutoSup Pro v3.2 &mdash; HEIG-VD Ingénierie d'automatisation &mdash; Exercice CSS Positionnement
     </footer>
